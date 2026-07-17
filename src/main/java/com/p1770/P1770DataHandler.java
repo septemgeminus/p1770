@@ -84,7 +84,7 @@ public final class P1770DataHandler {
             double dropChance = entry.getValue();
 
             msgBuilder.append(String.format(
-                    ", at %d %s F=%.3f z=%.3f",
+                    ", at %d %s: F=%.3f, z=%.3f",
                     dropCount,
                     itemLabel,
                     chanceBinomialIsAtMost(killCount, dropChance, dropCount),
