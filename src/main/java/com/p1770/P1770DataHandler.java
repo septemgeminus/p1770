@@ -3,7 +3,6 @@ package com.p1770;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.runelite.client.game.ItemStack;
-import org.apache.commons.statistics.distribution.BinomialDistribution;
 
 import java.util.Collection;
 import java.util.Map;
@@ -54,7 +53,7 @@ public final class P1770DataHandler {
     }
 
     public static double chanceBinomialIsAtMost(int n, double p, int m) {
-        return BinomialDistribution.of(n, p).cumulativeProbability(m);
+        return LugannaniRice.binomCDF(n, p, m);
     }
 
     public static double zScoreBinomial(int n, double p, int m) {
