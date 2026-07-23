@@ -1,5 +1,6 @@
 package com.p1770;
 
+import com.google.gson.Gson;
 import com.google.inject.Provides;
 import javax.inject.Inject;
 import lombok.extern.slf4j.Slf4j;
@@ -30,6 +31,9 @@ public class P1770Plugin extends Plugin
 	@Inject
 	private ConfigManager configManager;
 
+	@Inject
+	private Gson GSON;
+
 	private P1770DataHandler p1770DataHandler;
 
 	@Subscribe
@@ -42,17 +46,16 @@ public class P1770Plugin extends Plugin
 				ChatMessageType.GAMEMESSAGE, "",
 				this.p1770DataHandler.summaryMessage(npcId), null
 		);
-
 	}
 
 	@Override
 	protected void startUp() {
-		this.p1770DataHandler = P1770DataHandler.fromJSON(config.getPluginDataJSON());
+		this.p1770DataHandler = GSON.fromJson(config.getPluginDataJSON(), P1770DataHandler.class);
 	}
 
 	@Override
 	protected void shutDown() {
-		config.setPluginDataJSON(this.p1770DataHandler.toJSON());
+		config.setPluginDataJSON(GSON.newBuilder().setPrettyPrinting().create().toJson(this.p1770DataHandler));
 	}
 
 	@Provides

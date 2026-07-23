@@ -17,8 +17,6 @@ def runeLiteVersion = 'latest.release'
 def pluginMainClass = 'com.p1770.P1770PluginTest'
 
 dependencies {
-	implementation 'com.google.code.gson:gson:2.14.0'
-
 	compileOnly group: 'net.runelite', name:'client', version: runeLiteVersion
 
 	compileOnly 'org.projectlombok:lombok:1.18.30'

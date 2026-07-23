@@ -1,7 +1,5 @@
 package com.p1770;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import net.runelite.client.game.ItemStack;
 
 import java.util.Collection;
@@ -13,8 +11,6 @@ public final class P1770DataHandler {
     private final Map<String, Map<String, Double>> npcItemDropChances;
     private final Map<Integer, String> npcIdResolver;
     private final Map<Integer, String> itemIdResolver;
-
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
     public P1770DataHandler(
         Map<String, Integer> killCounts,
@@ -28,14 +24,6 @@ public final class P1770DataHandler {
         this.npcItemDropChances = npcItemDropChances;
         this.npcIdResolver = npcIdResolver;
         this.itemIdResolver = itemIdResolver;
-    }
-
-    public static P1770DataHandler fromJSON(String json) {
-        return GSON.fromJson(json, P1770DataHandler.class);
-    }
-
-    public String toJSON() {
-        return GSON.toJson(this);
     }
 
     public void registerLoot(int npcId, Collection<ItemStack> items) {

@@ -4,9 +4,6 @@ import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
 
-import java.util.Map;
-
-
 @ConfigGroup(P1770Config.GROUP)
 public interface P1770Config extends Config
 {
@@ -19,16 +16,32 @@ public interface P1770Config extends Config
 	)
 
 	default String getPluginDataJSON() {
-		return new P1770DataHandler(
-					Map.of("Obor", 0, "Bryo", 0),
-					Map.of("Glub", 0, "Bess", 0),
-					Map.of(
-							"Obor", Map.of("Glub", 0.0005649717514124293),
-							"Bryo", Map.of("Bess", 0.0005649717514124293)
-					),
-					Map.of(7416, "Obor", 8195, "Bryo"),
-					Map.of(20756, "Glub", 22372, "Bess")
-		).toJSON();
+		return "{\n" +
+				"  \"killCounts\": {\n" +
+				"    \"Bryo\": 0,\n" +
+				"    \"Obor\": 0\n" +
+				"  },\n" +
+				"  \"dropCounts\": {\n" +
+				"    \"Bess\": 0,\n" +
+				"    \"Glub\": 0\n" +
+				"  },\n" +
+				"  \"npcItemDropChances\": {\n" +
+				"    \"Bryo\": {\n" +
+				"      \"Bess\": 5.649717514124293E-4\n" +
+				"    },\n" +
+				"    \"Obor\": {\n" +
+				"      \"Glub\": 5.649717514124293E-4\n" +
+				"    }\n" +
+				"  },\n" +
+				"  \"npcIdResolver\": {\n" +
+				"    \"7416\": \"Obor\",\n" +
+				"    \"8195\": \"Bryo\"\n" +
+				"  },\n" +
+				"  \"itemIdResolver\": {\n" +
+				"    \"22372\": \"Bess\",\n" +
+				"    \"20756\": \"Glub\"\n" +
+				"  }\n" +
+				"}";
 	}
 
 	@ConfigItem(
