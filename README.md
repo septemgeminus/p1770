@@ -20,7 +20,7 @@ for example, if you stick to only killing Bryophyta, you can expect to need 1770
 
 However, there is no standard feature to show how far along you are with your self-defined grind;
 there is no standard-boss-like kill-count for Byrophyta (especially none for wilderness Moss Giants on a slayer task, should you pick that option),
-and the grind is bad enough that one may reasonably start to wander soon enough as to how lucky one is within the grind.
+and the grind is bad enough that one may reasonably start to wonder soon enough as to how lucky one is within the grind.
 
 ## Function
 Following the KISS principle, this plugin achieves the following.
